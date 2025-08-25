@@ -1,0 +1,814 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Our Services - Soft Tech Support</title>
+    <meta name="description" content="Explore Soft Tech's full range of expert tech support services for computers, mobile devices, networks, and more. Available globally, including the USA and Canada.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+        
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: rgba(37, 99, 235, 0.08);
+            --primary-lighter: rgba(37, 99, 235, 0.04);
+            --color-secondary: #f39c12;
+            --color-accent1: #9b59b6;
+            --color-accent2: #f1c40f;
+            --color-dark: #1e293b;
+            --color-light: #f8fafc;
+            --text-dark: var(--color-dark);
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+            --light-bg: var(--color-light);
+            --dark-bg: #1a202c;
+            --darker-bg: #0f172a;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        * {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+        }
+
+        body {
+            font-weight: 400;
+            line-height: 1.6;
+            color: var(--text-dark);
+            background-color: var(--white);
+            letter-spacing: -0.025em;
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+            color: var(--white) !important;
+            border: none;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            color: var(--white) !important;
+        }
+
+        .section-title {
+            color: var(--text-dark);
+            font-size: 2.75rem;
+            font-weight: 800;
+            letter-spacing: -0.025em;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            font-weight: 400;
+            line-height: 1.7;
+            max-width: 48rem;
+            margin: 0 auto;
+        }
+
+        /* Enhanced Grid System */
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 2rem 0;
+        }
+
+        .advantages-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 1.5rem;
+            padding: 1rem 0;
+        }
+
+        .service-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            overflow: hidden;
+            position: relative;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .service-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-light);
+        }
+
+        .service-card:hover::before {
+            opacity: 1;
+        }
+
+        .service-card-content {
+            padding: 2.5rem 2rem 2rem;
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .service-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-lighter);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-icon i {
+            font-size: 2.25rem;
+            color: var(--primary);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .service-card:hover .service-icon {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .service-card:hover .service-icon i {
+            color: var(--white);
+        }
+
+        .service-title {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.375rem;
+            letter-spacing: -0.025em;
+            margin-bottom: 1rem;
+            line-height: 1.3;
+        }
+
+        .service-description {
+            color: var(--text-secondary);
+            font-size: 1rem;
+            line-height: 1.7;
+            margin-bottom: 1.5rem;
+            flex: 1;
+        }
+
+        .service-features {
+            margin-top: auto;
+        }
+
+        .service-features li {
+            color: var(--text-muted);
+            font-size: 0.875rem;
+            line-height: 1.6;
+            margin-bottom: 0.5rem;
+            display: flex;
+            align-items: flex-start;
+        }
+
+        .service-features .bi-check-circle-fill {
+            color: var(--primary) !important;
+            font-size: 0.875rem;
+            margin-right: 0.75rem;
+            margin-top: 0.125rem;
+            flex-shrink: 0;
+        }
+
+        .advantage-feature {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .advantage-feature::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, var(--primary) 0%, var(--primary-dark) 100%);
+        }
+
+        .advantage-feature:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .advantage-feature i {
+            color: var(--primary);
+            font-size: 1.75rem;
+            margin-right: 1.25rem;
+            padding: 0.875rem;
+            background: var(--primary-lighter);
+            border-radius: 12px;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .advantage-feature:hover i {
+            background: var(--primary);
+            color: var(--white);
+            transform: scale(1.05);
+        }
+
+        .advantage-feature h5 {
+            color: var(--text-dark);
+            font-weight: 700;
+            font-size: 1.125rem;
+            margin-bottom: 0.75rem;
+            letter-spacing: -0.025em;
+        }
+
+        .advantage-feature p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            margin-bottom: 0;
+            line-height: 1.6;
+        }
+
+        .hero-section-services {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 0 1rem;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(243, 156, 18, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 50% 50%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .hero-stats {
+            display: flex;
+            gap: 2rem;
+            margin: 3rem auto 0;
+            flex-wrap: wrap;
+            justify-content: center;
+            max-width: 1000px;
+        }
+
+        .stat-item {
+            background: var(--white);
+            padding: 1.5rem;
+            border-radius: 1rem;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            transition: transform 0.3s ease;
+            flex: 1;
+            min-width: 220px;
+            max-width: 280px;
+        }
+
+        .stat-item:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.75rem;
+            flex-shrink: 0;
+        }
+
+        .stat-icon.blue {
+            background: var(--primary-light);
+            color: var(--primary);
+        }
+
+        .stat-icon.orange {
+            background: rgba(243, 156, 18, 0.1);
+            color: var(--color-secondary);
+        }
+
+        .stat-icon.purple {
+            background: rgba(155, 89, 182, 0.1);
+            color: var(--color-accent1);
+        }
+
+        .stat-content {
+            flex: 1;
+        }
+
+        .stat-content h3 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            margin: 0;
+            color: var(--text-dark);
+            line-height: 1.2;
+        }
+
+        .stat-content p {
+            margin: 0.25rem 0 0;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        .trust-badge {
+            background: var(--primary-light);
+            border: 0.5px solid rgba(37, 99, 235, 0.2);
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            color: transparent;
+        }
+
+        .hero-section-services h1 {
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: var(--text-dark);
+            margin-bottom: 1.5rem;
+            letter-spacing: -0.025em;
+            line-height: 1.1;
+        }
+
+        .hero-section-services p.lead {
+            font-size: 1.1rem;
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 2.5rem;
+            line-height: 1.6;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* Section Spacing */
+        .section-padding {
+            padding: 6rem 0;
+        }
+
+        .section-padding-sm {
+            padding: 4rem 0;
+        }
+
+        /* Enhanced Mobile Responsiveness */
+        @media (max-width: 1200px) {
+            .services-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+                gap: 1.5rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-section-services {
+                padding-top: 120px;
+                padding-bottom: 80px;
+            }
+            
+            .hero-section-services h1 {
+                font-size: 2.5rem;
+            }
+            
+            .hero-section-services p.lead {
+                font-size: 1.125rem;
+            }
+            
+            .section-title {
+                font-size: 2.25rem;
+            }
+            
+            .services-grid {
+                grid-template-columns: 1fr;
+                gap: 1.25rem;
+                padding: 1rem 0;
+            }
+            
+            .advantages-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+            
+            .service-card-content {
+                padding: 2rem 1.5rem;
+            }
+            
+            .advantage-feature {
+                padding: 1.5rem;
+            }
+            
+            .section-padding {
+                padding: 4rem 0;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .hero-section-services h1 {
+                font-size: 2rem;
+            }
+            
+            .section-title {
+                font-size: 1.875rem;
+            }
+            
+            .service-icon {
+                width: 64px;
+                height: 64px;
+            }
+            
+            .service-icon i {
+                font-size: 1.75rem;
+            }
+            
+            .service-card-content {
+                padding: 1.5rem 1.25rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="fw-bold" style="color: var(--text-dark);">Soft Tech</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#home" style="color: var(--text-dark);">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about" style="color: var(--text-dark);">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#services" style="color: var(--text-dark);">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="common-issues.html" style="color: var(--text-dark);">Common Issues</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#testimonials" style="color: var(--text-dark);">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact" style="color: var(--text-dark);">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary px-4" href="index.html#payment">Get Support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section-services">
+            <div class="hero-bg-pattern"></div>
+            <div class="container text-center hero-content">
+                <div class="trust-badge d-inline-flex align-items-center">
+                    <i class="bi bi-tools me-2" style="color: var(--primary);"></i>
+                    <span style="color: var(--text-dark);">Professional Tech Services</span>
+                </div>
+                <h1 class="display-4 fw-bold mb-3">Expert Tech Support<br><span class="gradient-text">Services You Can Trust</span></h1>
+                <p class="lead">Comprehensive solutions for all your technology needs, delivered conveniently online by certified professionals ready to help you 24/7.</p>
+                <div class="hero-stats">
+                    <div class="stat-item">
+                        <div class="stat-icon blue">
+                            <i class="bi bi-tools"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>8+</h3>
+                            <p>Core Services Offered</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon orange">
+                            <i class="bi bi-headset"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>24/7</h3>
+                            <p>Expert Support Available</p>
+                        </div>
+                    </div>
+                    <div class="stat-item">
+                        <div class="stat-icon purple">
+                            <i class="bi bi-shield-check"></i>
+                        </div>
+                        <div class="stat-content">
+                            <h3>100%</h3>
+                            <p>Satisfaction Guarantee</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Services Overview Section -->
+        <section id="all-services" class="section-padding" style="background-color: var(--light-bg);">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">What We Offer</h2>
+                    <p class="section-subtitle">At Soft Tech, we're committed to delivering high-quality, customer-centric support that makes technology simpler for everyone. We provide remote assistance for a wide array of technical problems, ensuring you get expert help whenever and wherever you need it – from Moncton to Montreal, and beyond.</p>
+                </div>
+                <div class="services-grid">
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+                            <h4 class="service-title">Virus & Malware Removal</h4>
+                            <p class="service-description">We eliminate malicious software from your devices and safeguard them against future threats.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Deep scans for hidden threats</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Removal of viruses, spyware, and ransomware</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Installation of robust antivirus software</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Preventative security advice</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-laptop"></i>
+                            </div>
+                            <h4 class="service-title">PC & Laptop Repair</h4>
+                            <p class="service-description">Get expert remote diagnostics and repairs for your desktop or laptop, addressing performance issues, software errors, and hardware guidance.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Troubleshooting slow performance</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Fixing software crashes and errors</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Resolving boot failures</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Optimization for faster speeds</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-router-fill"></i>
+                            </div>
+                            <h4 class="service-title">Network & Wi-Fi Setup</h4>
+                            <p class="service-description">We assist with setting up new networks, optimizing existing ones, and troubleshooting connectivity problems for seamless internet access.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Router configuration</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Wi-Fi optimization</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Network security setup</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Connectivity troubleshooting</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-hdd-fill"></i>
+                            </div>
+                            <h4 class="service-title">Data Backup & Recovery</h4>
+                            <p class="service-description">Protect your valuable files from loss with our secure backup solutions and expert data recovery services.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Cloud and local backup setup</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Assistance with accidental file deletion</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Recovery from corrupted drives</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Data migration support</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-download"></i>
+                            </div>
+                            <h4 class="service-title">Software Installation & Updates</h4>
+                            <p class="service-description">Seamlessly install new software, update existing applications, and troubleshoot any installation-related issues.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Operating system upgrades</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Application installation guidance</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Driver updates</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Compatibility checks</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-printer-fill"></i>
+                            </div>
+                            <h4 class="service-title">Printer Setup & Troubleshooting</h4>
+                            <p class="service-description">Get your printer up and running in no time, from initial setup to resolving common printing problems.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Wireless and wired printer setup</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Driver installation</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Print queue management</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Connectivity issues</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-phone"></i>
+                            </div>
+                            <h4 class="service-title">Mobile Device Support</h4>
+                            <p class="service-description">Solutions for common mobile issues like screen locks, app crashes, overheating, and login failures for smartphones and tablets.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>App troubleshooting</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Performance optimization</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Account recovery</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Connectivity fixes</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="service-card">
+                        <div class="service-card-content">
+                            <div class="service-icon">
+                                <i class="bi bi-house-gear"></i>
+                            </div>
+                            <h4 class="service-title">Smart Home Device Setup</h4>
+                            <p class="service-description">We help you connect, configure, and troubleshoot your smart TVs, speakers, and other smart home gadgets.</p>
+                            <ul class="list-unstyled service-features">
+                                <li><i class="bi bi-check-circle-fill"></i>Device pairing</li>
+                                <li><i class="bi bi-check-circle-fill"></i>App integration</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Connectivity solutions</li>
+                                <li><i class="bi bi-check-circle-fill"></i>Feature optimization</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us Section -->
+        <section id="why-choose-us" class="section-padding" style="background: linear-gradient(135deg, var(--primary-lighter) 0%, var(--white) 100%);">
+            <div class="container">
+                <div class="text-center mb-5">
+                    <h2 class="section-title">Why Choose Soft Tech?</h2>
+                    <p class="section-subtitle">We deliver exceptional service and support that sets us apart from the competition.</p>
+                </div>
+                <div class="advantages-grid">
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-clock-fill"></i>
+                        <div>
+                            <h5>24/7 Support Availability</h5>
+                            <p>We're here for you around the clock, whenever you need us, accommodating time zones across the USA and Canada.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-patch-check-fill"></i>
+                        <div>
+                            <h5>Certified and Experienced Technicians</h5>
+                            <p>Our team comprises highly skilled and knowledgeable professionals with years of experience.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-lightning-fill"></i>
+                        <div>
+                            <h5>Fast Response Times</h5>
+                            <p>Get quick assistance and efficient resolutions to your tech problems, often within minutes.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-currency-dollar"></i>
+                        <div>
+                            <h5>Transparent Pricing</h5>
+                            <p>No hidden fees, just clear and affordable rates for all our services with upfront cost estimates.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-people-fill"></i>
+                        <div>
+                            <h5>Trusted by Thousands</h5>
+                            <p>Join our growing community of satisfied customers worldwide, with a strong presence in North America.</p>
+                        </div>
+                    </div>
+                    <div class="advantage-feature d-flex align-items-start">
+                        <i class="bi bi-shield-check"></i>
+                        <div>
+                            <h5>100% Satisfaction Guarantee</h5>
+                            <p>We stand behind our work with a money-back guarantee if you're not completely satisfied.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5" style="background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <a class="navbar-brand text-white fw-bold d-flex align-items-center me-2" href="index.html">
+                            <i class="bi bi-house-door-fill me-2" style="font-size: 1.5rem;"></i><span style="font-size: 1.5rem;">Soft Tech</span>
+                        </a>
+                    </div>
+                    <p class="text-light mb-4">Your trusted partner in technical solutions. We provide comprehensive support for all your technology needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-twitter" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-linkedin" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="text-light mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#home" class="text-light text-decoration-none mb-2 d-block">Home</a></li>
+                        <li><a href="index.html#services" class="text-light text-decoration-none mb-2 d-block">Services</a></li>
+                        <li><a href="common-issues.html" class="text-light text-decoration-none mb-2 d-block">Common Issues</a></li>
+                        <li><a href="index.html#about" class="text-light text-decoration-none mb-2 d-block">About</a></li>
+                        <li><a href="index.html#contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-light mb-4">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light mb-2"><i class="bi bi-geo-alt me-2"></i>123 Tech Street, Digital City, TC 12345</li>
+                        <li class="text-light mb-2"><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</li>
+                        <li class="text-light"><i class="bi bi-envelope me-2"></i>support@softtech.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-light mb-4">Newsletter</h5>
+                    <p class="text-light mb-3">Subscribe to our newsletter for updates</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-light mb-0">&copy; 2024 Soft Tech. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

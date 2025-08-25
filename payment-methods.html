@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Payment Methods - Soft Tech Support</title>
+    <meta name="description" content="Learn about our secure and convenient payment options for tech support services. We offer trusted methods for our global clients, including those in the USA and Canada.">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+    <link rel="stylesheet" href="style.css">
+    <style>
+        :root {
+            --primary: #2563eb;
+            --primary-dark: #1d4ed8;
+            --primary-light: rgba(37, 99, 235, 0.1);
+            --color-secondary: #f39c12;
+            --color-accent1: #9b59b6;
+            --color-accent2: #f1c40f;
+            --color-dark: #1e293b;
+            --color-light: #f8fafc;
+            --text-dark: var(--color-dark);
+            --text-secondary: #64748b;
+            --text-muted: #94a3b8;
+            --white: #ffffff;
+            --light-bg: var(--color-light);
+            --dark-bg: #1a202c;
+            --darker-bg: #0f172a;
+            --border-color: #e2e8f0;
+            --shadow-sm: 0 1px 2px 0 rgba(0, 0, 0, 0.05);
+            --shadow-md: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-lg: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --shadow-xl: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .btn-primary {
+            background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+            color: var(--white) !important;
+            border: none;
+            box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+            color: var(--white) !important;
+        }
+
+        .section-title {
+            color: var(--text-dark);
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 1rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-secondary);
+            font-size: 1.125rem;
+            line-height: 1.7;
+        }
+
+        .hero-section {
+            background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+            padding: 120px 0 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-bg-pattern {
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, rgba(243, 156, 18, 0.1) 0%, transparent 50%);
+            z-index: 1;
+        }
+
+        .trust-badge {
+            background: var(--primary-light);
+            border: 0.5px solid rgba(37, 99, 235, 0.2);
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            display: inline-flex;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .payment-method-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 20px;
+            padding: 2rem;
+            box-shadow: var(--shadow-sm);
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .payment-method-card:hover {
+            transform: translateY(-5px);
+            box-shadow: var(--shadow-lg);
+            border-color: var(--primary-light);
+        }
+
+        .payment-icon {
+            width: 80px;
+            height: 80px;
+            background: var(--primary-light);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method-card:hover .payment-icon {
+            background: var(--primary);
+            transform: scale(1.05);
+        }
+
+        .payment-icon i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            transition: color 0.3s ease;
+        }
+
+        .payment-method-card:hover .payment-icon i {
+            color: var(--white);
+        }
+
+        .security-feature {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            height: 100%;
+        }
+
+        .security-feature:hover {
+            transform: translateY(-3px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .security-feature i {
+            font-size: 2.5rem;
+            color: var(--primary);
+            margin-bottom: 1rem;
+        }
+
+        .step-card {
+            background: var(--white);
+            border: 1px solid var(--border-color);
+            border-radius: 16px;
+            padding: 2rem;
+            text-align: center;
+            position: relative;
+            height: 100%;
+        }
+
+        .step-number {
+            width: 60px;
+            height: 60px;
+            background: var(--primary);
+            color: var(--white);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin: 0 auto 1.5rem;
+        }
+
+        .gradient-text {
+            background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        @media (max-width: 768px) {
+            .hero-section {
+                padding: 100px 0 60px;
+            }
+            
+            .section-title {
+                font-size: 2rem;
+            }
+            
+            .payment-method-card,
+            .step-card {
+                margin-bottom: 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+        <div class="container">
+            <a class="navbar-brand d-flex align-items-center" href="index.html">
+                <span class="fw-bold" style="color: var(--text-dark);">Soft Tech</span>
+            </a>
+            <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#home" style="color: var(--text-dark);">Home</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#about" style="color: var(--text-dark);">About</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="services.html" style="color: var(--text-dark);">Services</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="common-issues.html" style="color: var(--text-dark);">Common Issues</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#testimonials" style="color: var(--text-dark);">Reviews</a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="index.html#contact" style="color: var(--text-dark);">Contact</a>
+                    </li>
+                    <li class="nav-item ms-lg-3">
+                        <a class="btn btn-primary px-4" href="payment.html">Get Support</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main>
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-bg-pattern"></div>
+            <div class="container text-center position-relative" style="z-index: 2;">
+                <div class="trust-badge d-inline-flex align-items-center">
+                    <i class="bi bi-shield-check me-2" style="color: var(--primary);"></i>
+                    <span style="color: var(--text-dark); font-weight: 600;">100% Secure Payments</span>
+                </div>
+                <h1 class="section-title mb-4">Secure & Convenient <span class="gradient-text">Payment Options</span></h1>
+                <p class="section-subtitle mb-0" style="max-width: 600px; margin: 0 auto;">Choose from a variety of trusted payment methods to easily pay for your tech support services, no matter where you are.</p>
+            </div>
+        </section>
+
+        <!-- Payment Methods Section -->
+        <section class="py-5" style="background-color: var(--light-bg);">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title mb-3">Payment Methods</h2>
+                        <p class="section-subtitle">We offer a range of secure and widely accepted payment options for your convenience, catering to our clients in North America and across the globe.</p>
+                    </div>
+                </div>
+
+                <div class="row g-4">
+                    <!-- Visa -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-credit-card-fill"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: var(--text-dark);">Visa</h4>
+                            <p class="text-secondary mb-3">Pay easily and securely with your Visa credit or debit card.</p>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Accepted worldwide</small>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Instant processing</small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Mastercard -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-credit-card-2-front-fill"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: var(--text-dark);">Mastercard</h4>
+                            <p class="text-secondary mb-3">Use your Mastercard for quick and reliable payments.</p>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">No extra fees</small>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Instant processing</small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- PayPal -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-paypal"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: var(--text-dark);">PayPal</h4>
+                            <p class="text-secondary mb-3">Pay with confidence using your PayPal account for a fast and secure checkout.</p>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Protects your financial details</small>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Widely accepted</small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <!-- Stripe -->
+                    <div class="col-md-6 col-lg-3">
+                        <div class="payment-method-card">
+                            <div class="payment-icon">
+                                <i class="bi bi-shield-lock-fill"></i>
+                            </div>
+                            <h4 class="fw-bold mb-3" style="color: var(--text-dark);">Stripe</h4>
+                            <p class="text-secondary mb-3">Our payment gateway processes major credit and debit cards securely through Stripe.</p>
+                            <ul class="list-unstyled">
+                                <li class="d-flex align-items-center mb-2">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Robust security</small>
+                                </li>
+                                <li class="d-flex align-items-center">
+                                    <i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>
+                                    <small class="text-muted">Seamless transactions</small>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Security & Privacy Section -->
+        <section class="py-5" style="background: var(--white);">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title mb-3">Your Security is Our Priority</h2>
+                        <p class="section-subtitle mb-4">At Soft Tech, your financial security is paramount. All payments are processed using secure, encrypted technology to protect your sensitive information. We want you to feel completely confident when making a payment:</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <div class="col-md-4">
+                        <div class="security-feature">
+                            <i class="bi bi-server"></i>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">No Data Storage</h5>
+                            <p class="text-secondary mb-0">No payment details are stored on our servers after your transaction is complete.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="security-feature">
+                            <i class="bi bi-shield-check"></i>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Industry Standards</h5>
+                            <p class="text-secondary mb-0">We comply with strict industry security standards (like PCI DSS) to ensure your data is always protected.</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4">
+                        <div class="security-feature">
+                            <i class="bi bi-lock-fill"></i>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Encrypted Technology</h5>
+                            <p class="text-secondary mb-0">All transactions use advanced encryption to secure your financial information.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- How to Pay Section -->
+        <section class="py-5" style="background: linear-gradient(135deg, var(--primary-light) 0%, var(--white) 100%);">
+            <div class="container">
+                <div class="row justify-content-center mb-5">
+                    <div class="col-lg-8 text-center">
+                        <h2 class="section-title mb-3">How to Pay</h2>
+                        <p class="section-subtitle">Making a payment for your tech support service is simple and straightforward:</p>
+                    </div>
+                </div>
+
+                <div class="row g-4 mb-5">
+                    <!-- Step 1 -->
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <div class="step-number">1</div>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Select Your Preferred Payment Method</h5>
+                            <p class="text-secondary">At checkout, choose from the available options (Visa, Mastercard, PayPal, Stripe, etc.).</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 2 -->
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <div class="step-number">2</div>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Enter Your Details Securely</h5>
+                            <p class="text-secondary">Provide the necessary payment information in our encrypted form.</p>
+                        </div>
+                    </div>
+
+                    <!-- Step 3 -->
+                    <div class="col-md-4">
+                        <div class="step-card">
+                            <div class="step-number">3</div>
+                            <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Confirm Your Payment</h5>
+                            <p class="text-secondary">Review your order and click to complete the transaction.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Tips Section -->
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="card border-0 shadow-sm rounded-4" style="background: rgba(255, 255, 255, 0.9);">
+                            <div class="card-body p-4">
+                                <h5 class="fw-bold mb-3" style="color: var(--text-dark);">Tips for a smooth payment experience:</h5>
+                                <ul class="list-unstyled mb-0">
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="bi bi-check-circle-fill me-3 mt-1" style="color: var(--primary);"></i>
+                                        <span class="text-secondary">Ensure your card is activated for online payments.</span>
+                                    </li>
+                                    <li class="d-flex align-items-start mb-3">
+                                        <i class="bi bi-check-circle-fill me-3 mt-1" style="color: var(--primary);"></i>
+                                        <span class="text-secondary">Check your internet connection for a stable transaction.</span>
+                                    </li>
+                                    <li class="d-flex align-items-start">
+                                        <i class="bi bi-check-circle-fill me-3 mt-1" style="color: var(--primary);"></i>
+                                        <span class="text-secondary">Keep your payment details handy.</span>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- CTA Section -->
+                <div class="row mt-5">
+                    <div class="col-12 text-center">
+                        <a href="payment.html" class="btn btn-primary btn-lg px-5 py-3">
+                            Start Your Payment
+                            <i class="bi bi-arrow-right ms-2"></i>
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer py-5" style="background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);">
+        <div class="container">
+            <div class="row g-4">
+                <div class="col-lg-4">
+                    <div class="d-flex align-items-center mb-4">
+                        <a class="navbar-brand text-white fw-bold d-flex align-items-center me-2" href="index.html">
+                            <i class="bi bi-house-door-fill me-2" style="font-size: 1.5rem;"></i><span style="font-size: 1.5rem;">Soft Tech</span>
+                        </a>
+                    </div>
+                    <p class="text-light mb-4">Your trusted partner in technical solutions. We provide comprehensive support for all your technology needs.</p>
+                    <div class="social-links">
+                        <a href="#" class="text-light me-3"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-twitter" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light me-3"><i class="bi bi-linkedin" style="font-size: 1.5rem;"></i></a>
+                        <a href="#" class="text-light"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+                    </div>
+                </div>
+                <div class="col-lg-2">
+                    <h5 class="text-light mb-4">Quick Links</h5>
+                    <ul class="list-unstyled">
+                        <li><a href="index.html#home" class="text-light text-decoration-none mb-2 d-block">Home</a></li>
+                        <li><a href="services.html" class="text-light text-decoration-none mb-2 d-block">Services</a></li>
+                        <li><a href="common-issues.html" class="text-light text-decoration-none mb-2 d-block">Common Issues</a></li>
+                        <li><a href="index.html#about" class="text-light text-decoration-none mb-2 d-block">About</a></li>
+                        <li><a href="index.html#contact" class="text-light text-decoration-none">Contact</a></li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-light mb-4">Contact Info</h5>
+                    <ul class="list-unstyled">
+                        <li class="text-light mb-2"><i class="bi bi-geo-alt me-2"></i>123 Tech Street, Digital City, TC 12345</li>
+                        <li class="text-light mb-2"><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</li>
+                        <li class="text-light"><i class="bi bi-envelope me-2"></i>support@softtech.com</li>
+                    </ul>
+                </div>
+                <div class="col-lg-3">
+                    <h5 class="text-light mb-4">Newsletter</h5>
+                    <p class="text-light mb-3">Subscribe to our newsletter for updates</p>
+                    <form class="newsletter-form">
+                        <div class="input-group mb-3">
+                            <input type="email" class="form-control" placeholder="Enter your email">
+                            <button class="btn btn-primary" type="submit">Subscribe</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+            <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+            <div class="row">
+                <div class="col-md-6">
+                    <p class="text-light mb-0">&copy; 2024 Soft Tech. All rights reserved.</p>
+                </div>
+                <div class="col-md-6 text-md-end">
+                    <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+                    <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 

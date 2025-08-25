@@ -1,0 +1,897 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Common Tech Issues - Soft Tech Support</title>
+  <meta name="description" content="Find solutions to the most common computer, mobile, and IPTV issues with our expert troubleshooting guides. Get quick fixes for everyday tech problems in the USA, Canada, and globally.">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css">
+  <link rel="stylesheet" href="style.css">
+  <style>
+    :root {
+      --primary: #2563eb;
+      --primary-dark: #1d4ed8;
+      --primary-light: rgba(37, 99, 235, 0.15);
+      --color-secondary: #f39c12;
+      --color-accent1: #9b59b6;
+      --color-accent2: #f1c40f;
+      --color-dark: #1e293b;
+      --color-light: #f1f5f9;
+      --text-dark: var(--color-dark);
+      --text-secondary: #64748b;
+      --white: #ffffff;
+      --light-bg: var(--color-light);
+      --dark-bg: var(--color-dark);
+      --darker-bg: #0f172a;
+    }
+
+    .hero-section {
+      background: linear-gradient(135deg, var(--white) 0%, var(--light-bg) 100%);
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 2;
+      max-width: 1000px;
+      margin: 0 auto;
+      padding: 0 1rem;
+    }
+
+    .hero-bg-pattern {
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: 
+        radial-gradient(circle at 20% 20%, rgba(37, 99, 235, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(243, 156, 18, 0.1) 0%, transparent 50%),
+        radial-gradient(circle at 50% 50%, rgba(155, 89, 182, 0.1) 0%, transparent 50%);
+      z-index: 1;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 2rem;
+      margin: 3rem auto;
+      flex-wrap: wrap;
+      justify-content: center;
+      max-width: 1000px;
+    }
+
+    .stat-item {
+      background: var(--white);
+      padding: 1.5rem;
+      border-radius: 1rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      transition: transform 0.3s ease;
+      flex: 1;
+      min-width: 220px;
+      max-width: 280px;
+    }
+
+    .stat-item:hover {
+      transform: translateY(-5px);
+    }
+
+    .stat-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.75rem;
+      flex-shrink: 0;
+    }
+
+    .stat-icon.blue {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .stat-icon.orange {
+      background: rgba(243, 156, 18, 0.1);
+      color: var(--color-secondary);
+    }
+
+    .stat-icon.purple {
+      background: rgba(155, 89, 182, 0.1);
+      color: var(--color-accent1);
+    }
+
+    .stat-content {
+      flex: 1;
+    }
+
+    .stat-content h3 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-dark);
+      line-height: 1.2;
+    }
+
+    .stat-content p {
+      margin: 0.25rem 0 0;
+      color: var(--text-secondary);
+      font-size: 1rem;
+    }
+
+    .hero-image {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 50px;
+      min-height: 400px;
+    }
+
+    .hero-image img {
+      position: relative;
+      z-index: 2;
+      max-width: 70%;
+      height: auto;
+    }
+
+    .banner-shape {
+      position: absolute;
+      border-radius: 50%;
+      opacity: 0.8;
+      transition: transform 0.3s ease-out, opacity 0.3s ease;
+      z-index: 1;
+    }
+
+    .banner-shape-1 {
+      width: 400px;
+      height: 400px;
+      background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+      top: -150px;
+      left: -200px;
+    }
+
+    .banner-shape-2 {
+      width: 350px;
+      height: 350px;
+      background: linear-gradient(135deg, #facc15 0%, #eab308 100%);
+      bottom: -180px;
+      right: -250px;
+    }
+
+    .banner-shape-3 {
+      width: 300px;
+      height: 300px;
+      background: linear-gradient(135deg, #8b5cf6 0%, #6d28d9 100%);
+      top: 50px;
+      right: -100px;
+    }
+
+    .issue-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(41,42,141,0.18), 0 3px 12px rgba(96,165,250,0.16);
+    }
+
+    .issue-card {
+      border-radius: 1.5rem; /* More rounded borders */
+      height: 100%; /* Ensure consistent height for a more square look */
+      display: flex;
+      flex-direction: column;
+    }
+
+    .issue-card img {
+      width: 100%;
+      height: 180px; /* Slightly adjusted fixed height for a more square image */
+      object-fit: cover; /* Ensures images cover the area without distortion */
+      border-top-left-radius: 1.5rem;
+      border-top-right-radius: 1.5rem;
+    }
+
+    .issue-card .card-body {
+      display: flex;
+      flex-direction: column;
+      flex-grow: 1;
+    }
+
+    .issue-card .btn {
+      margin-top: auto; /* Push button to the bottom */
+    }
+
+    .solution-box {
+      background: var(--light-bg);
+      border-radius: 0.5rem;
+      padding: 1rem;
+      margin-top: 1rem;
+    }
+
+    .issue-detailed-steps {
+      margin-top: 1.5rem;
+      padding-top: 1.5rem;
+      border-top: 1px solid var(--light-bg);
+    }
+
+    .issue-detailed-steps ol {
+      padding-left: 1.5rem;
+    }
+
+    .issue-detailed-steps ol li {
+      margin-bottom: 0.75rem;
+      color: var(--text-secondary);
+    }
+
+    .category-title {
+      position: relative;
+      padding-bottom: 0.5rem;
+      margin-bottom: 2rem;
+      color: var(--text-dark);
+      font-size: 2.2rem;
+      font-weight: 700;
+    }
+
+    .category-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 3px;
+      background: var(--primary);
+    }
+
+    .icon-wrapper {
+      width: 48px;
+      height: 48px;
+      background: var(--primary-light);
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .icon-wrapper i {
+      color: var(--primary);
+    }
+
+    .gradient-text {
+      background: linear-gradient(90deg, var(--primary) 0%, var(--primary-dark) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    @media (max-width: 991px) {
+      .hero-image {
+        min-height: 280px;
+        padding: 30px;
+      }
+      .banner-shape {
+        opacity: 0.6;
+      }
+      .banner-shape-1 {
+        width: 250px;
+        height: 250px;
+        top: -80px;
+        left: -100px;
+      }
+      .banner-shape-2 {
+        width: 220px;
+        height: 220px;
+        bottom: -100px;
+        right: -150px;
+      }
+      .banner-shape-3 {
+        width: 180px;
+        height: 180px;
+        top: 20px;
+        right: -60px;
+      }
+      .hero-stats {
+        gap: 1.5rem;
+        padding: 0 1rem;
+      }
+      .stat-item {
+        flex: 1 1 calc(50% - 1.5rem);
+        min-width: 200px;
+      }
+    }
+
+    @media (max-width: 576px) {
+      .hero-stats {
+        gap: 1rem;
+      }
+      .stat-item {
+        flex: 1 1 100%;
+        max-width: 100%;
+      }
+    }
+
+    .btn-primary {
+      background: linear-gradient(90deg, #60a5fa 0%, #3b82f6 100%);
+      color: var(--white) !important;
+      border: none;
+      box-shadow: 0 4px 15px rgba(37, 99, 235, 0.2);
+      transition: all 0.3s ease;
+    }
+
+    .btn-primary:hover {
+      background: linear-gradient(90deg, #3b82f6 0%, #2563eb 100%);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(37, 99, 235, 0.3);
+      color: var(--white) !important;
+    }
+
+    .btn-outline {
+      background: var(--white);
+      color: var(--text-dark);
+      border: 1px solid #e2e8f0;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: all 0.3s ease;
+    }
+
+    .btn-outline:hover {
+      background: var(--light-bg);
+      transform: translateY(-2px);
+    }
+
+    .issue-category {
+      background: var(--white);
+      border-radius: 1.5rem;
+      padding: 2rem;
+      box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .issue-category:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 8px 32px rgba(41,42,141,0.18), 0 3px 12px rgba(96,165,250,0.16);
+    }
+
+    .category-icon {
+      width: 64px;
+      height: 64px;
+      border-radius: 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .category-icon.computer {
+      background: var(--primary-light);
+      color: var(--primary);
+    }
+
+    .category-icon.mobile {
+      background: rgba(243, 156, 18, 0.1);
+      color: var(--color-secondary);
+    }
+
+    .category-icon.iptv {
+      background: rgba(155, 89, 182, 0.1);
+      color: var(--color-accent1);
+    }
+
+    .issue-list {
+      list-style: none;
+      padding: 0;
+      margin: 1.5rem 0;
+    }
+
+    .issue-list li {
+      display: flex;
+      align-items: center;
+      margin-bottom: 1rem;
+      color: var(--text-secondary);
+    }
+
+    .issue-list li i {
+      color: var(--primary);
+      margin-right: 0.75rem;
+      font-size: 1.1rem;
+    }
+
+    .category-footer {
+      margin-top: auto;
+      padding-top: 1.5rem;
+      border-top: 1px solid rgba(0, 0, 0, 0.05);
+    }
+
+    .btn-category {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.75rem 1.5rem;
+      border-radius: 0.75rem;
+      font-weight: 500;
+      transition: all 0.3s ease;
+    }
+
+    body {
+      padding-top: 80px; /* Adjust based on your navbar's height */
+    }
+  </style>
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg navbar-light fixed-top" style="background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(10px);">
+    <div class="container">
+      <a class="navbar-brand d-flex align-items-center" href="index.html">
+        <span class="fw-bold" style="color: var(--text-dark);">Soft Tech</span>
+      </a>
+      <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navbarNav">
+        <ul class="navbar-nav ms-auto">
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#home" style="color: var(--text-dark);">Home</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#services" style="color: var(--text-dark);">Services</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link active" href="common-issues.html" style="color: var(--primary);">Common Issues</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#about" style="color: var(--text-dark);">About</a>
+          </li>
+          <li class="nav-item">
+            <a class="nav-link" href="index.html#contact" style="color: var(--text-dark);">Contact</a>
+          </li>
+          <li class="nav-item ms-lg-3">
+            <a class="btn btn-primary px-4" href="index.html#payment">Get Support</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="hero-section py-5">
+    <div class="hero-bg-pattern"></div>
+    <div class="container text-center hero-content">
+      <div class="trust-badge d-inline-flex align-items-center px-3 py-2 rounded-pill mb-3" style="background: var(--primary-light); border: 0.5px solid rgba(26, 188, 156, 0.2);">
+        <i class="bi bi-patch-check-fill me-2" style="color: var(--primary);"></i>
+        <span style="color: var(--text-dark);">Reliable Tech Support</span>
+      </div>
+      <h1 class="display-4 fw-bold mb-3" style="color: var(--text-dark);">Your Go-To Guide for<br><span class="gradient-text">Common Tech Issues</span></h1>
+      <p class="lead text-secondary mb-5" style="font-size: 1.1rem;">Comprehensive solutions and quick fixes for your computer, mobile, and IPTV challenges, wherever you are.</p>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-icon blue">
+            <i class="bi bi-file-earmark-text"></i>
+          </div>
+          <div class="stat-content">
+            <h3>100+</h3>
+            <p>Common Issues Addressed</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon orange">
+            <i class="bi bi-headset"></i>
+          </div>
+          <div class="stat-content">
+            <h3>24/7</h3>
+            <p>Support Available</p>
+          </div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-icon purple">
+            <i class="bi bi-emoji-smile"></i>
+          </div>
+          <div class="stat-content">
+            <h3>10k+</h3>
+            <p>Happy Customers Across North America</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Common Issues Section -->
+  <section class="py-5" style="background: linear-gradient(135deg, var(--light-bg) 0%, rgba(37, 99, 235, 0.05) 100%);">
+    <div class="container">
+      <div class="row justify-content-center mb-5">
+        <div class="col-lg-8 text-center">
+          <h2 class="section-title mb-3">Troubleshooting Guides</h2>
+          <p class="section-subtitle">Find detailed steps and actionable solutions for your technical problems. Our expert guides are designed to help you resolve common issues quickly and efficiently, no matter if you're in Moncton or Miami.</p>
+        </div>
+      </div>
+
+      <!-- Computer Issues Section -->
+      <h3 class="category-title mt-5 mb-4">Computer Issues</h3>
+      <div class="row g-4">
+        <!-- Issue 1: Slow Performance -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/Slow_Performance_Freezing.webp" alt="Slow Performance" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Slow Performance & Freezing</h5>
+              <p class="card-text text-secondary mb-3">Your computer is running sluggishly, applications are freezing, or it takes ages to boot up.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Restart your computer</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Close unnecessary background applications</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Clear temporary files and browser cache</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Run a quick antivirus scan</li>
+                </ul>
+              </div>
+              <a href="computer-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue 2: Internet Connectivity Problems -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/No_Internet.webp" alt="Internet Connectivity" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Software Errors & Crashes</h5>
+              <p class="card-text text-secondary mb-3">Applications frequently stop responding, crash unexpectedly, or display error messages.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Update the problematic software</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Reinstall the application</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Check for conflicting programs</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Run a system file checker</li>
+                </ul>
+              </div>
+              <a href="computer-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue 3: Security Problems -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/Security.jpg" alt="Security Problems" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Printer Not Responding</h5>
+              <p class="card-text text-secondary mb-3">Your printer isn't printing, showing an error, or is disconnected from your computer.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Check power and cable connections</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Restart both printer and computer</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Clear the print queue</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Update printer drivers</li>
+                </ul>
+              </div>
+              <a href="computer-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Mobile Device Issues Section -->
+      <h3 class="category-title mt-5 mb-4">Mobile Device Issues</h3>
+      <div class="row g-4">
+        <!-- Issue 1: Battery Draining Fast -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/low-battery-phone.jpg" alt="Battery Drain" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Battery Draining Quickly</h5>
+              <p class="card-text text-secondary mb-3">Your phone's battery life is significantly shorter than usual, requiring frequent recharges.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Reduce screen brightness</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Close unused apps running in the background</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Disable unnecessary notifications</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Check for app battery usage in settings</li>
+                </ul>
+              </div>
+              <a href="mobile-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue 2: App Crashes & Freezing -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/iPhone-App-Crashing-Issue.webp" alt="App Crashes" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">App Crashes & Freezing</h5>
+              <p class="card-text text-secondary mb-3">Your mobile apps frequently close unexpectedly or become unresponsive.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Force close and reopen the app</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Clear the app's cache</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Update the app to the latest version</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Restart your mobile device</li>
+                </ul>
+              </div>
+              <a href="mobile-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue 3: Storage Full -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/storage.jpg" alt="Storage Full" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Screen Lock & Login Failures</h5>
+              <p class="card-text text-secondary mb-3">You're unable to unlock your device or log into an app due to forgotten credentials.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Attempt password recovery options</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Use fingerprint or facial recognition (if available)</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Try common password variations</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Contact device support for recovery options</li>
+                </ul>
+              </div>
+              <a href="mobile-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- IPTV Support Section -->
+      <h3 class="category-title mt-5 mb-4">IPTV Support</h3>
+      <div class="row g-4">
+        <!-- Issue 1: Streaming Buffering & Lag -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/Streaming_Buffering_Lag.jpg" alt="Streaming Buffering" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Streaming Buffering & Lag</h5>
+              <p class="card-text text-secondary mb-3">Your IPTV stream is constantly pausing, lagging, or displaying poor video quality.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Check your internet connection speed</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Restart your router and IPTV box</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Close other bandwidth-heavy applications</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Try a different server or channel</li>
+                </ul>
+              </div>
+              <a href="iptv-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Issue 2: Channel Not Loading -->
+        <div class="col-md-6 col-lg-4">
+          <div class="issue-card h-100">
+            <img src="assets/Channel_Not_Loading.jpg" alt="Channel Not Loading" class="img-fluid rounded-top mb-3">
+            <div class="card-body p-4">
+              <h5 class="card-title mb-2 fw-semibold">Connectivity Problems</h5>
+              <p class="card-text text-secondary mb-3">Your IPTV device isn't connecting to the internet or your home network.</p>
+              <div class="solution-box">
+                <h6>Quick Solutions:</h6>
+                <ul class="list-unstyled mb-0">
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Verify Wi-Fi credentials</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Ensure cables are securely connected</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Reset network settings on the device</li>
+                  <li><i class="bi bi-check-circle-fill me-2" style="color: var(--primary);"></i>Test with a different network cable or Wi-Fi</li>
+                </ul>
+              </div>
+              <a href="iptv-issues-details.html" class="btn btn-primary mt-3 w-100">
+                Learn More
+                <i class="bi bi-arrow-right ms-2"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Contact Section -->
+  <section id="contact" class="contact-section py-5" style="background: linear-gradient(135deg, rgba(var(--color-secondary-rgb), 0.1) 0%, var(--color-light) 100%);">
+    <div class="container">
+      <div class="row justify-content-center mb-4">
+        <div class="col-lg-8 text-center">
+          <h2 class="section-title mb-2">Contact Us</h2>
+          <p class="section-subtitle">Ready to get your tech back on track? Reach out to us now!</p>
+        </div>
+      </div>
+      <div class="row justify-content-center">
+        <div class="col-lg-10">
+          <div class="row g-4">
+            <!-- Contact Form -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                  <form id="contact-form" novalidate>
+                    <div class="mb-3">
+                      <label for="name" class="form-label" style="color: var(--text-dark);">Name</label>
+                      <input type="text" class="form-control form-control-lg" id="name" 
+                        placeholder="Enter your name" 
+                        required>
+                      <div class="invalid-feedback">Please enter your name</div>
+                    </div>
+                    <div class="mb-3">
+                      <label for="email" class="form-label" style="color: var(--text-dark);">Email</label>
+                      <input type="email" class="form-control form-control-lg" id="email" 
+                        placeholder="Enter your email" 
+                        required>
+                      <div class="invalid-feedback">Please enter a valid email address</div>
+                    </div>
+                    <div class="mb-4">
+                      <label for="message" class="form-label" style="color: var(--text-dark);">Message</label>
+                      <textarea class="form-control form-control-lg" id="message" 
+                        rows="6" 
+                        placeholder="Tell us about your tech issue or question..." 
+                        required></textarea>
+                      <div class="invalid-feedback">Please enter your message</div>
+                    </div>
+                    <button type="submit" class="btn btn-primary w-100 py-3">
+                      Submit
+                      <i class="bi bi-arrow-right ms-2"></i>
+                    </button>
+                  </form>
+                </div>
+              </div>
+            </div>
+            <!-- Contact Information -->
+            <div class="col-lg-6">
+              <div class="card border-0 shadow-sm rounded-4 h-100">
+                <div class="card-body p-4">
+                  <h5 class="fw-bold mb-4" style="color: var(--text-dark);">Other Ways to Reach Us</h5>
+                  
+                  <div class="contact-method mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="icon-wrapper me-3" style="background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);">
+                        <i class="bi bi-telephone text-white"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-1 fw-bold" style="color: var(--text-dark);">Phone</h6>
+                        <p class="text-secondary mb-0">1-800-TECH-HELP</p>
+                        <small class="text-muted">Toll-Free North American Number</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="contact-method mb-4">
+                    <div class="d-flex align-items-center mb-3">
+                      <div class="icon-wrapper me-3" style="background: linear-gradient(135deg, #10b981 0%, #34d399 100%);">
+                        <i class="bi bi-envelope text-white"></i>
+                      </div>
+                      <div>
+                        <h6 class="mb-1 fw-bold" style="color: var(--text-dark);">Email</h6>
+                        <p class="text-secondary mb-0">support@softtech.com</p>
+                        <small class="text-muted">Your Support Email</small>
+                      </div>
+                    </div>
+                  </div>
+
+                  <!-- Support Features -->
+                  <div class="support-features mt-4">
+                    <div class="row g-3">
+                      <div class="col-12">
+                        <div class="feature-item p-3 rounded-3" style="background: rgba(37, 99, 235, 0.1);">
+                          <div class="d-flex align-items-center">
+                            <i class="bi bi-clock me-3" style="color: var(--primary); font-size: 1.5rem;"></i>
+                            <div>
+                              <h6 class="mb-1 fw-bold" style="color: var(--text-dark);">24/7 Support</h6>
+                              <small class="text-secondary">Available round the clock</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                      <div class="col-12">
+                        <div class="feature-item p-3 rounded-3" style="background: rgba(16, 185, 129, 0.1);">
+                          <div class="d-flex align-items-center">
+                            <i class="bi bi-lightning me-3" style="color: #10b981; font-size: 1.5rem;"></i>
+                            <div>
+                              <h6 class="mb-1 fw-bold" style="color: var(--text-dark);">Quick Response</h6>
+                              <small class="text-secondary">Fast solutions to your problems</small>
+                            </div>
+                          </div>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer py-5" style="background: linear-gradient(135deg, var(--dark-bg) 0%, var(--darker-bg) 100%);">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4">
+          <div class="d-flex align-items-center mb-4">
+            <a class="navbar-brand text-white fw-bold d-flex align-items-center me-2" href="index.html">
+              <i class="bi bi-house-door-fill me-2" style="font-size: 1.5rem;"></i><span style="font-size: 1.5rem;">Soft Tech</span>
+            </a>
+          </div>
+          <p class="text-light mb-4">Your trusted partner in technical solutions. We provide comprehensive support for all your technology needs.</p>
+          <div class="social-links">
+            <a href="#" class="text-light me-3"><i class="bi bi-facebook" style="font-size: 1.5rem;"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-twitter" style="font-size: 1.5rem;"></i></a>
+            <a href="#" class="text-light me-3"><i class="bi bi-linkedin" style="font-size: 1.5rem;"></i></a>
+            <a href="#" class="text-light"><i class="bi bi-instagram" style="font-size: 1.5rem;"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2">
+          <h5 class="text-light mb-4">Quick Links</h5>
+          <ul class="list-unstyled">
+            <li><a href="index.html#home" class="text-light text-decoration-none mb-2 d-block">Home</a></li>
+            <li><a href="index.html#services" class="text-light text-decoration-none mb-2 d-block">Services</a></li>
+            <li><a href="common-issues.html" class="text-light text-decoration-none mb-2 d-block">Common Issues</a></li>
+            <li><a href="index.html#about" class="text-light text-decoration-none mb-2 d-block">About</a></li>
+            <li><a href="index.html#contact" class="text-light text-decoration-none">Contact</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5 class="text-light mb-4">Contact Info</h5>
+          <ul class="list-unstyled">
+            <li class="text-light mb-2"><i class="bi bi-geo-alt me-2"></i>123 Tech Street, Digital City, TC 12345</li>
+            <li class="text-light mb-2"><i class="bi bi-telephone me-2"></i>+1 (555) 123-4567</li>
+            <li class="text-light"><i class="bi bi-envelope me-2"></i>support@softtech.com</li>
+          </ul>
+        </div>
+        <div class="col-lg-3">
+          <h5 class="text-light mb-4">Newsletter</h5>
+          <p class="text-light mb-3">Subscribe to our newsletter for updates</p>
+          <form class="newsletter-form">
+            <div class="input-group mb-3">
+              <input type="email" class="form-control" placeholder="Enter your email">
+              <button class="btn btn-primary" type="submit">Subscribe</button>
+            </div>
+          </form>
+        </div>
+      </div>
+      <hr class="my-4" style="border-color: rgba(255,255,255,0.1);">
+      <div class="row">
+        <div class="col-md-6">
+          <p class="text-light mb-0">&copy; 2024 Soft Tech. All rights reserved.</p>
+        </div>
+        <div class="col-md-6 text-md-end">
+          <a href="#" class="text-light text-decoration-none me-3">Privacy Policy</a>
+          <a href="#" class="text-light text-decoration-none">Terms of Service</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+</body>
+</html> 
